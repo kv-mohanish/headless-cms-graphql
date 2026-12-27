@@ -174,3 +174,10 @@ Contributions are welcome!
 ## 🛡️ License
 
 This project is licensed under the **MIT License** – feel free to use and modify it for your own purposes.
+
+## Local verification and current requirements
+
+Node 20+, MongoDB and a private JWT secret (at least 32 characters) are required.
+Copy .env.example to .env, set your own values, then run npm ci, npm test and npm start.
+Public registration creates viewer accounts only. Promote a trusted account to editor or admin through your own MongoDB admin tool; never expose privileged registration. Admins manage content types; editors and admins create entries, editors may edit/delete only their own entries. Anonymous visitors read published entries. Cloudinary is optional unless using media; upload accepts PNG/JPEG/WebP base64 data URIs under 2 MB.
+The included schema/auth test needs no MongoDB. Full integration tests require a disposable MongoDB database and Cloudinary account. Do not deploy without operational security controls such as rate limiting, database backups, strict CORS and a secret manager.
